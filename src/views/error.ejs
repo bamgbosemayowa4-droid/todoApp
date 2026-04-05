@@ -1,0 +1,9 @@
+<%- include("./partials/header") %>
+
+<section class="card auth-card">
+  <h1>Error <%= statusCode %></h1>
+  <p class="muted"><%= message %></p>
+  <a href="<%= currentUser ? '/tasks' : '/login' %>" class="button inline-button">Go Back</a>
+</section>
+
+<%- include("./partials/footer") %>

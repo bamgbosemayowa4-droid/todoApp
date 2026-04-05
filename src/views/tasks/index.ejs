@@ -1,0 +1,64 @@
+<%- include("../partials/header") %>
+
+<section class="hero">
+  <div>
+    <h1>My Tasks</h1>
+    <p class="muted">Create tasks, complete them, and keep your list tidy.</p>
+  </div>
+  <div class="filter-group">
+    <a href="/tasks" class="filter-link <%= activeStatus === 'all' ? 'active' : '' %>">All</a>
+    <a href="/tasks?status=pending" class="filter-link <%= activeStatus === 'pending' ? 'active' : '' %>">Pending</a>
+    <a href="/tasks?status=completed" class="filter-link <%= activeStatus === 'completed' ? 'active' : '' %>">Completed</a>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>Add Task</h2>
+    <form action="/tasks" method="POST" class="stack">
+      <label>
+        Title
+        <input type="text" name="title" placeholder="What do you need to do?" required />
+      </label>
+
+      <label>
+        Description
+        <textarea name="description" rows="4" placeholder="Optional details"></textarea>
+      </label>
+
+      <button type="submit" class="button">Create Task</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Task List</h2>
+
+    <% if (!tasks.length) { %>
+      <p class="muted">No tasks found for this filter.</p>
+    <% } %>
+
+    <div class="task-list">
+      <% tasks.forEach((task) => { %>
+        <article class="task-item <%= task.status === 'completed' ? 'task-completed' : '' %>">
+          <div class="task-copy">
+            <h3><%= task.title %></h3>
+            <p><%= task.description || "No description provided." %></p>
+            <span class="badge <%= task.status %>"><%= task.status %></span>
+          </div>
+          <div class="task-actions">
+            <% if (task.status === "pending") { %>
+              <form action="/tasks/<%= task._id %>/complete?_method=PATCH" method="POST">
+                <button type="submit" class="button small">Complete</button>
+              </form>
+            <% } %>
+            <form action="/tasks/<%= task._id %>/delete?_method=PATCH" method="POST">
+              <button type="submit" class="button small danger">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

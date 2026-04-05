@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= pageTitle %> | Todo App</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand">Todo App</a>
+        <% if (currentUser) { %>
+          <div class="header-actions">
+            <span class="welcome">Hi, <%= currentUser.username %></span>
+            <form action="/logout" method="POST">
+              <button type="submit" class="button ghost">Logout</button>
+            </form>
+          </div>
+        <% } %>
+      </div>
+    </header>
+    <main class="container main-content">
+      <% if (errorMessage) { %>
+        <div class="alert alert-error"><%= errorMessage %></div>
+      <% } %>
+      <% if (successMessage) { %>
+        <div class="alert alert-success"><%= successMessage %></div>
+      <% } %>
